@@ -11,26 +11,57 @@
  */
 public class Solution {
     public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
-
-        ListNode p1 = headA;
-        ListNode p2 = headB;
-
-        while (p1 != p2) {
-
-            if (p1 == null) {
-               p1 = headB;
-            } else {
-            p1 = p1.next;
+        ListNode tempA = headA;
+        int sizeA = 0;
+        while(tempA != null){
+            tempA = tempA.next;
+            sizeA++;
+        }
+        ListNode tempB = headB;
+        int sizeB = 0;
+        while(tempB != null){
+            tempB = tempB.next;
+            sizeB++;
+        }
+        if(sizeB > sizeA){
+            int sub = sizeB - sizeA;
+            ListNode temp = headB;
+            while(sub > 0){
+                temp = temp.next;
+                sub--;
             }
-            if (p2 == null) {
-             p2 = headA;
-              } else {
-           p2 = p2.next;
-           
+            headB = temp;
+            while(headA != null){
+                if(headA == headB){
+                    return headA;
+                }
+                headA = headA.next;
+                headB = headB.next;
+            }
         }
-
-        
+        if(sizeA > sizeB){
+            int sub = sizeA - sizeB;
+            ListNode temp = headA;
+            while(sub > 0){
+                temp = temp.next;
+                sub--;
+            }
+            headA = temp;
+            while(headB != null){
+                if(headA == headB){
+                    return headB;
+                }
+                headA = headA.next;
+                headB = headB.next;
+            }
         }
-        return p1;
+        if(sizeA == sizeB){
+    while(headA != headB){
+        headA = headA.next;
+        headB = headB.next;
+    }
+    return headA;
+}
+        return null;
     }
 }
